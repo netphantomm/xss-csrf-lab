@@ -39,6 +39,15 @@ curl -s -H "Host: evil.lab"   http://127.0.0.1/
 - `http://evil.lab/p/csrf-get.html` → клик по ссылке → CSRF через top-level GET **работает** (SameSite=Lax пропускает cookie).
 - `http://evil.lab/p/csrf-post.html` → авто-POST → CSRF **не работает** (SameSite=Lax не пустил cookie, сервер редиректит на `/login`).
 
+### Стенд запущен
+![docker compose ps](screenshots/01-lab-running.png)
+
+### Страница логина target.lab
+![login](screenshots/02-login.png)
+
+### Профиль user после логина — Bio пустое
+![profile empty](screenshots/03-profile-empty.png)
+
 ### Сценарий A — Cross-site GET работает
 
 1. Залогинься: `http://target.lab/login` → `user / user123`.

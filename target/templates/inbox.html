@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Inbox{% endblock %}{% block content %}
+<h1>Inbox</h1>
+{% if messages %}<ul>{% for m in messages %}<li>{{ m['body'] }}</li>{% endfor %}</ul>
+{% else %}<p>No messages.</p>{% endif %}
+{% endblock %}

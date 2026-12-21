@@ -10,7 +10,7 @@ table{border-collapse:collapse;margin:10px 0}th,td{border:1px solid #ccc;padding
 <nav>
 <a href="{{ url_for('profile') }}">Profile</a>
 <a href="{{ url_for('inbox') }}">Inbox</a>
-{% if session.get('uid') %}<form method="POST" action="{{ url_for('logout') }}" style="display:inline"><button type="submit">Logout</button></form>{% endif %}
+{% if session.get('uid') %}<form method="POST" action="{{ url_for('logout') }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Logout</button></form>{% endif %}
 </nav>
 {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat,m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
 {% block content %}{% endblock %}

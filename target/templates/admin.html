@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Admin{% endblock %}{% block content %}
 <h1>Admin — users</h1>
 <table><tr><th>ID</th><th>Username</th><th>Role</th><th>Bio</th></tr>
-{% for u in users %}<tr><td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['role'] }}</td><td>{{ u['bio']|safe }}</td></tr>{% endfor %}
+{% for u in users %}<tr><td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['role'] }}</td><td>{{ u['bio'] }}</td></tr>{% endfor %}
 </table>
 <h1>Messages</h1>
 <table><tr><th>ID</th><th>User ID</th><th>Body</th></tr>

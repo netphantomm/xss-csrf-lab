@@ -3,7 +3,6 @@ services:
     build: ./target
     container_name: xlab-target
     environment:
-      SECRET_KEY: "dev-only-change-me"
       DB_PATH: "/data/target.db"
     volumes:
       - target-data:/data
@@ -21,7 +20,7 @@ services:
   nginx:
     image: nginx:1.25-alpine
     container_name: xlab-nginx
-    ports: ["80:80"]
+    ports: ["127.0.0.1:80:80"]
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on: [target, attacker]

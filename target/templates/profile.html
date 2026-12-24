@@ -1,12 +1,36 @@
-{% extends "base.html" %}{% block title %}Profile{% endblock %}{% block content %}
-<h1>Profile — {{ user['username'] }} (role: {{ user['role'] }})</h1>
-<h2>Bio</h2>
-<div id="bio-display" style="padding:8px;border:1px dashed #888;min-height:1em">{{ user['bio']|safe }}</div>
-<h2>Edit bio</h2>
-<form method="POST" action="{{ url_for('profile') }}">
-<label>Bio <textarea name="bio" rows="4" cols="60">{{ user['bio'] }}</textarea></label>
-<button type="submit">Save</button>
-</form>
-<hr>
-<p><small>Intentionally bad design: <a href="{{ url_for('profile') }}?bio=updated-via-GET">update bio via GET</a></small></p>
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+
+<div class="vuln-banner">
+  ⚠️ <strong>Намеренные уязвимости:</strong>
+  <code>bio</code> рендерится через <code>|safe</code> (Stored XSS),
+  а <code>GET /profile?bio=</code> меняет состояние (CSRF).
+</div>
+
+<h1>Профиль — {{ user['username'] }}
+  <small style="color:var(--text-muted);font-size:14px">({{ user['role'] }})</small>
+</h1>
+
+<div class="card">
+  <h2 style="margin-top:0">Bio</h2>
+  <div id="bio-display" class="bio-display">{{ user['bio'] }}</div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Редактировать bio</h2>
+  <form method="POST" action="{{ url_for('profile') }}">
+    <label>Bio
+      <textarea name="bio" rows="4">{{ user['bio'] }}</textarea>
+    </label>
+    <button type="submit">Сохранить</button>
+  </form>
+</div>
+
+<p style="color:var(--text-muted);font-size:13px">
+  <small>Намеренно плохой дизайн:
+    <a href="{{ url_for('profile') }}?bio=updated-via-GET">обновить bio через GET</a>
+  </small>
+</p>
+
 {% endblock %}

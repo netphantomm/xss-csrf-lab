@@ -1,17 +1,51 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>{% block title %}Target Lab{% endblock %}</title>
-<style>body{font-family:sans-serif;max-width:820px;margin:20px auto;padding:0 16px}
-nav{background:#222;color:#eee;padding:8px 12px;margin-bottom:16px}
-nav a{color:#8cf;text-decoration:none;margin-right:12px}
-.flash{padding:8px;margin-bottom:8px;border-radius:4px}.flash.error{background:#fee;border:1px solid #c99}.flash.success{background:#efe;border:1px solid #9c9}
-label{display:block;margin-top:10px}input,textarea,button{padding:6px;font:inherit}
-table{border-collapse:collapse;margin:10px 0}th,td{border:1px solid #ccc;padding:6px 10px;text-align:left;vertical-align:top}code{background:#f4f4f4;padding:2px 6px}</style>
-</head><body>
-<nav>
-<a href="{{ url_for('profile') }}">Profile</a>
-<a href="{{ url_for('inbox') }}">Inbox</a>
-{% if session.get('uid') %}<form method="POST" action="{{ url_for('logout') }}" style="display:inline"><button type="submit">Logout</button></form>{% endif %}
-</nav>
-{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat,m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
-{% block content %}{% endblock %}
-</body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Target Lab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <span class="brand-icon">🎯</span>
+        <span class="brand-name">Target Lab</span>
+        <span class="day-badge">DAY 4</span>
+      </div>
+      <nav class="site-nav">
+        <a href="{{ url_for('profile') }}"
+           class="{% if request.endpoint == 'profile' %}active{% endif %}">Профиль</a>
+        <a href="{{ url_for('search') }}"
+           class="{% if request.endpoint == 'search' %}active{% endif %}">Поиск</a>
+        {% if me and me['role'] in ['support', 'admin'] %}
+          <a href="{{ url_for('chat') }}"
+             class="{% if request.endpoint == 'chat' %}active{% endif %}">Чат</a>
+        {% endif %}
+        {% if session.get('uid') %}
+          <form method="POST" action="{{ url_for('logout') }}" class="nav-logout">
+            <button type="submit">Выйти</button>
+          </form>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}
+        <div class="flash {{ cat }}">{{ m }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      🧪 Учебная лаба · OWASP WebGoat / DVWA / Juice Shop inspired · только 127.0.0.1
+    </div>
+  </footer>
+</body>
+</html>

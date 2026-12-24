@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Поиск{% endblock %}
+{% block content %}
+
+<div class="vuln-banner">
+  ⚠️ <strong>Намеренная уязвимость:</strong> параметр <code>q</code>
+  выводится через <code>|safe</code> (Reflected XSS).
+  <em>Не для продакшена.</em>
+</div>
+
+<div class="card">
+  <form method="GET" action="{{ url_for('search') }}">
+    <label>Поисковый запрос
+      <input name="q" value="{{ q }}" size="60" placeholder="например: admin">
+    </label>
+    <button type="submit">Найти</button>
+  </form>
+</div>
+
+<div id="results" class="results-box">
+  Результаты по запросу: {{ q|safe }}
+</div>
+
+{% if results %}
+  <h2>Найденные пользователи</h2>
+  <table>
+    <tr><th>ID</th><th>Username</th><th>Bio</th></tr>
+    {% for r in results %}
+    <tr>
+      <td>{{ r['id'] }}</td>
+      <td>{{ r['username'] }}</td>
+      <td>{{ r['bio'] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+
+{% endblock %}

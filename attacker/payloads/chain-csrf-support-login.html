@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Chain 2: Login CSRF → support</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="container">
+  <h1>Шаг 2: Login CSRF → support session</h1>
+  <div class="warn">⚠️ Шаг 2 из 3. Token из шага 1.</div>
+  <div class="card">
+    <p>State-changing GET без CSRF-защиты. SameSite=Lax пропускает top-level GET.</p>
+    <p><b>Ожидается:</b> браузер залогинится как <code>support</code> и попадёт на <code>/chat</code>.</p>
+    <p>
+      <a href="http://target.lab/support/auth?username=support&token=SUPPORT_TOKEN_9f3c1a7b">
+        Активировать CSRF (support) →
+      </a>
+    </p>
+  </div>
+  <p><a href="/">← назад</a></p>
+</div></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>XSS — базовый тест</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>XSS — базовый тест</h1>
+
+    <div class="warn">
+      ⚠️ Учебная лаба. Открывать только на <code>127.0.0.1</code>.
+    </div>
+
+    <div class="card">
+      <p><b>Что делаем:</b> открываем URL поиска с <code>&lt;script&gt;alert(document.domain)&lt;/script&gt;</code>
+         в параметре <code>q</code>. Скрипт выполняется в origin <code>target.lab</code>.</p>
+      <p><b>Ожидается:</b> <code>alert</code> с текстом <code>target.lab</code>.</p>
+      <p>
+        <a href="http://target.lab/search?q=%3Cscript%3Ealert%28document.domain%29%3C%2Fscript%3E">
+          Открыть сформированный URL поиска →
+        </a>
+      </p>
+    </div>
+
+    <p><small>URL-decoded payload: <code>&lt;script&gt;alert(document.domain)&lt;/script&gt;</code></small></p>
+    <p><a href="/">← к списку payload'ов</a></p>
+  </div>
+</body>
+</html>

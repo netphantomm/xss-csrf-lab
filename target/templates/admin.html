@@ -1,10 +1,25 @@
-{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block content %}
-<h1>Admin — users</h1>
-<table><tr><th>ID</th><th>Username</th><th>Role</th><th>Bio</th></tr>
-{% for u in users %}<tr><td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['role'] }}</td><td>{{ u['bio']|safe }}</td></tr>{% endfor %}
+{% extends "base.html" %}
+{% block title %}Админка{% endblock %}
+{% block content %}
+
+<div class="vuln-banner">
+  ⚠️ <strong>Учебная лаба:</strong> флаг отдаётся по <code>/admin/secret</code> (только admin).
+</div>
+
+<h1>Админка — пользователи</h1>
+<table>
+  <tr><th>ID</th><th>Username</th><th>Role</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u['id'] }}</td>
+    <td>{{ u['username'] }}</td>
+    <td>{{ u['role'] }}</td>
+  </tr>
+  {% endfor %}
 </table>
-<h1>Messages</h1>
-<table><tr><th>ID</th><th>User ID</th><th>Body</th></tr>
-{% for m in messages %}<tr><td>{{ m['id'] }}</td><td>{{ m['user_id'] }}</td><td>{{ m['body'] }}</td></tr>{% endfor %}
-</table>
+
+<p style="color:var(--text-muted);font-size:13px">
+  <small>Секрет: <a href="{{ url_for('admin_secret') }}">/admin/secret</a></small>
+</p>
+
 {% endblock %}

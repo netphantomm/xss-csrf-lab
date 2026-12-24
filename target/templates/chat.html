@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Чат{% endblock %}
+{% block content %}
+
+<div class="vuln-banner">
+  ⚠️ <strong>Намеренная уязвимость (Stored XSS):</strong>
+  <code>body</code> сообщений рендерится через <code>|safe</code>.
+  Доступ только у <code>support</code> и <code>admin</code>.
+</div>
+
+<h1>Чат — {{ user['username'] }} <small style="color:var(--text-muted);font-size:14px">({{ user['role'] }})</small></h1>
+
+<div class="card">
+  {% if messages %}
+    {% for m in messages %}
+      <div class="chat-msg">
+        <b>{{ m['from_username'] }}:</b>
+        <div class="chat-body">{{ m['body']|safe }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="color:var(--text-muted)">Сообщений нет.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Отправить сообщение</h2>
+  <form method="POST" action="{{ url_for('chat') }}">
+    <label>Сообщение
+      <textarea name="body" rows="4" required></textarea>
+    </label>
+    <button type="submit">Отправить</button>
+  </form>
+</div>
+
+{% endblock %}
